@@ -1,34 +1,38 @@
-/* ==========================================================================
-   HypoTrack base stylesheet
-
-   This file is BOTH the base layer and the default theme ("vaporwave").
-   Everything structural lives here exactly once; colours come from the
-   custom properties in the token block below.
-
-   Theme contract
-   --------------
-   A theme file (css/<name>.css) must do only two things:
-     1. override tokens on body[data-theme="<name>"]
-     2. add optional flourishes (transforms, gradients, fonts)
-
-   It must NOT re-declare layout, responsive rules, or component
-   structure. Anything a theme needs to colour is already a token.
-
-   To add a theme: copy a small file, set the tokens, add an <option> to
-   #theme-select in index.html.
-   ========================================================================== */
-
-/* ==========================================================================
-   1. Tokens
-   --------------------------------------------------------------------------
-   Every colour, font and border in the app resolves through these. The
-   values below are the vaporwave defaults.
-   ========================================================================== */
-
+/* The base stylesheet for HypoTrack */
 :root {
 	/* page */
 	--font-family: "Comic Sans MS", Arial, sans-serif;
-	/* The hot-pink stop is part of the original Vaporwave palette. */
+	--text-transform: none;
+	--space-1: .2rem;
+	--space-2: .25rem;
+	--space-3: .5rem;
+	--space-4: .75rem;
+	--space-5: 1rem;
+	--control-padding-y: .35rem;
+	--control-padding-x: .6rem;
+	--control-min-height: 1.9rem;
+	--export-control-min-height: 2.25rem;
+	--control-row-gap: .35rem;
+	--tab-padding-y: .45rem;
+	--tab-padding-x: .2rem;
+	--input-padding: .3rem;
+	--select-margin: .15rem .25rem;
+	--tools-heading-margin-bottom: .65rem;
+	--tools-heading-padding-bottom: .35rem;
+	--browser-header-gap: 5px;
+	--browser-path-padding: 4px 8px;
+	--browser-margin: 5px 0;
+	--browser-item-gap: 6px;
+	--browser-item-padding: 4px 8px;
+	--category-gap: .4rem;
+	--sub-padding: .1rem 0;
+	--category-row-gap: 2px;
+	--small-control-padding: 2px 4px;
+	--small-control-margin-left: 4px;
+	--uploader-space: 10px;
+	--export-bottom-margin: .6rem;
+	--menu-padding: 4px 0;
+	--menu-item-padding: 6px 8px;
 	--page-bg: linear-gradient(#00FFFF, #FF69B4);
 	--page-fg: #000080;
 	--link-fg: #FF4500;
@@ -49,13 +53,12 @@
 	--card-heading-fg: inherit;
 	--card-sub-border: rgba(0, 0, 0, .22);
 
-	/* tools tab cards keep a light, high-contrast treatment in vaporwave */
 	--tool-card-bg: rgba(255, 255, 255, .72);
 	--tool-card-fg: #17212b;
 	--tool-card-border: rgba(0, 0, 0, .38);
 	--tool-heading-fg: #17212b;
 
-/* controls: buttons, selects, inputs */
+	/* controls: buttons, selects, inputs */
 	--control-bg: #FF69B4;
 	--control-fg: #000080;
 	--control-border: #000080;
@@ -72,7 +75,6 @@
 	--focus-ring: #005fcc;
 
 	/* tab strip */
-	/* a light wash, not a dark one: navy needs a pale backdrop for Lc 75 */
 	--tablist-bg: rgba(255, 255, 255, .45);
 	--tablist-border: rgba(0, 0, 0, .38);
 	--tab-fg: inherit;
@@ -122,8 +124,8 @@
 	--modal-control-fg: #000080;
 	--modal-control-border: #000080;
 	--modal-note-fg: #000080;
-	/* links inside a modal sit on --modal-bg, not --page-bg; they need their
-	   own token because a theme's page and modal can be opposite polarity */
+	/* links inside a modal sit on --modal-bg, not --page-bg; this is because they need their
+	   own token, as a theme's page and modal can be opposite polarity */
 	--modal-link-fg: #FF4500;
 
 	/* canvas overlays (coordinates readout, zoom) */
@@ -146,10 +148,6 @@
 	--scrollbar-thumb: rgba(0, 0, 128, .4);
 }
 
-/* ==========================================================================
-   2. Page shell
-   ========================================================================== */
-
 body {
 	margin: 0;
 	min-height: 100vh;
@@ -157,6 +155,7 @@ body {
 	background: var(--page-bg, #fff);
 	color: var(--page-fg);
 	font-family: var(--font-family);
+	text-transform: var(--text-transform);
 }
 
 a {
@@ -204,15 +203,10 @@ a:hover::after {
 	width: 100%;
 	height: 100%;
 
-	/* own compositing layer: keeps map panning smooth */
 	will-change: transform;
 	transform: translate3d(0, 0, 0);
 	-webkit-transform: translate3d(0, 0, 0);
 }
-
-/* ==========================================================================
-   3. Sidebar shell
-   ========================================================================== */
 
 #ui-container {
 	display: flex;
@@ -223,7 +217,7 @@ a:hover::after {
 	width: 100%;
 	box-sizing: border-box;
 	max-width: 25dvw;
-	padding: 1rem;
+	padding: var(--space-5);
 	background: var(--panel-bg);
 	color: var(--panel-fg);
 	border: .15rem solid var(--panel-border);
@@ -231,8 +225,8 @@ a:hover::after {
 }
 
 #theme-selector-container {
-	margin-bottom: 1rem;
-	padding: .75rem;
+	margin-bottom: var(--space-5);
+	padding: var(--space-4);
 	text-align: center;
 	background: var(--card-bg);
 	border: .15rem solid var(--card-border);
@@ -253,18 +247,9 @@ a:hover::after {
 	color: var(--option-fg);
 }
 
-/* ==========================================================================
-   4. Cards
-
-   .control-section  - a boxed card (the only card class)
-   .control-sub      - a flat block inside a card, no chrome
-   .control-row      - a horizontal button row inside a card
-   .control-section--tools - maps/export card, light and high-contrast
-   ========================================================================== */
-
 .control-section {
-	margin-bottom: .75rem;
-	padding: .75rem;
+	margin-bottom: var(--space-4);
+	padding: var(--space-4);
 	background: var(--card-bg);
 	border: .15rem solid var(--card-border);
 	border-radius: var(--card-radius);
@@ -276,7 +261,7 @@ a:hover::after {
 
 .control-section h3,
 .control-section h4 {
-	margin: .2rem 0 .5rem;
+	margin: var(--space-1) 0 var(--space-3);
 	color: var(--card-heading-fg);
 }
 
@@ -288,7 +273,7 @@ a:hover::after {
 .control-section h4 {
 	font-size: .9rem;
 	border-bottom: 1px solid var(--card-sub-border);
-	padding-bottom: .2rem;
+	padding-bottom: var(--space-1);
 }
 
 /* last card in a tab panel has no trailing gap */
@@ -297,15 +282,15 @@ a:hover::after {
 }
 
 .control-sub {
-	margin-bottom: .5rem;
-	padding: .1rem 0;
+	margin-bottom: var(--space-3);
+	padding: var(--sub-padding);
 }
 
 .control-row {
 	display: flex;
 	flex-wrap: wrap;
-	gap: .35rem;
-	margin-bottom: .5rem;
+	gap: var(--control-row-gap);
+	margin-bottom: var(--space-3);
 	padding: 0;
 }
 
@@ -327,25 +312,21 @@ a:hover::after {
 }
 
 .control-section--tools h3 {
-	margin-bottom: .65rem;
-	padding-bottom: .35rem;
+	margin-bottom: var(--tools-heading-margin-bottom);
+	padding-bottom: var(--tools-heading-padding-bottom);
 	color: var(--tool-heading-fg);
 	border-bottom: 1px solid var(--card-sub-border);
 }
 
-/* ==========================================================================
-   5. Tab strip
-   ========================================================================== */
-
 .tab-list {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: .25rem;
+	gap: var(--space-2);
 	width: 100%;
 	min-width: 0;
 	box-sizing: border-box;
-	margin: 0 0 .75rem;
-	padding: .25rem;
+	margin: 0 0 var(--space-4);
+	padding: var(--space-2);
 	overflow: hidden;
 	background: var(--tablist-bg);
 	border: 1px solid var(--tablist-border);
@@ -361,7 +342,7 @@ a:hover::after {
 .tab-button {
 	min-width: 0;
 	margin: 0;
-	padding: .45rem .2rem;
+	padding: var(--tab-padding-y) var(--tab-padding-x);
 	overflow: hidden;
 	color: var(--tab-fg);
 	background: transparent;
@@ -386,17 +367,9 @@ a:hover::after {
 	display: none;
 }
 
-/* ==========================================================================
-   6. Form controls
-   ========================================================================== */
-
-/* Chrome for action buttons. Deliberately scoped to .btn rather than
-   `#ui-container button`: an id selector here would outrank .tab-button.active
-   and .dropdown-item and repaint them as ordinary buttons. Every action button
-   the app creates carries .btn (see button() in ui.js). */
 .btn {
-	min-height: 1.9rem;
-	padding: .35rem .6rem;
+	min-height: var(--control-min-height);
+	padding: var(--control-padding-y) var(--control-padding-x);
 	color: var(--control-fg);
 	background: var(--control-bg);
 	border: .1rem solid var(--control-border);
@@ -420,13 +393,13 @@ a:hover::after {
 
 .btn-small {
 	min-height: 0;
-	padding: 2px 4px;
-	margin-left: 4px;
+	padding: var(--small-control-padding);
+	margin-left: var(--small-control-margin-left);
 	font-size: 10px;
 }
 
 #ui-container select {
-	min-height: 1.9rem;
+	min-height: var(--control-min-height);
 }
 
 #ui-container select,
@@ -435,7 +408,7 @@ a:hover::after {
 #ui-container input[type="file"] {
 	box-sizing: border-box;
 	max-width: 100%;
-	padding: .3rem;
+	padding: var(--input-padding);
 	color: var(--input-fg);
 	background: var(--input-bg);
 	border: .1rem solid var(--input-border);
@@ -445,7 +418,7 @@ a:hover::after {
 }
 
 #ui-container select {
-	margin: .15rem .25rem;
+	margin: var(--select-margin);
 	background: var(--control-bg);
 	color: var(--control-fg);
 }
@@ -465,7 +438,7 @@ a:hover::after {
 
 #ui-container label {
 	display: inline-block;
-	margin: .2rem 0;
+	margin: var(--space-1) 0;
 	cursor: pointer;
 }
 
@@ -481,20 +454,16 @@ label[title] {
 	outline-offset: 2px;
 }
 
-/* ==========================================================================
-   7. Season browser
-   ========================================================================== */
-
 #browser-header {
 	display: flex;
 	align-items: center;
-	gap: 5px;
-	margin: .5rem 0;
+	gap: var(--browser-header-gap);
+	margin: var(--space-3) 0;
 }
 
 #browser-path {
 	flex-grow: 1;
-	padding: 4px 8px;
+	padding: var(--browser-path-padding);
 	overflow: hidden;
 	color: var(--list-path-fg);
 	background: var(--list-path-bg);
@@ -512,7 +481,7 @@ label[title] {
 
 #season-browser {
 	height: 150px;
-	margin: 5px 0;
+	margin: var(--browser-margin);
 	overflow-y: auto;
 	color: var(--list-fg);
 	background: var(--list-bg);
@@ -523,8 +492,8 @@ label[title] {
 .browser-item {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	padding: 4px 8px;
+	gap: var(--browser-item-gap);
+	padding: var(--browser-item-padding);
 	border-bottom: 1px solid var(--list-item-border);
 	cursor: pointer;
 	user-select: none;
@@ -552,10 +521,6 @@ label[title] {
 	content: '\1F300';
 }
 
-/* ==========================================================================
-   8. Custom category list
-   ========================================================================== */
-
 #custom-category-list:empty {
 	display: none;
 }
@@ -564,21 +529,17 @@ label[title] {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: .4rem;
-	margin-bottom: 2px;
-	padding: 4px;
+	gap: var(--category-gap);
+	margin-bottom: var(--category-row-gap);
+	padding: var(--space-2);
 	background: var(--cat-item-bg);
 	border-left: 5px solid var(--accent);
 	border-radius: 3px;
 }
 
-/* ==========================================================================
-   9. Map uploader
-   ========================================================================== */
-
 .map-action {
 	width: 100%;
-	margin: .25rem 0;
+	margin: var(--space-2) 0;
 }
 
 .map-delete-action {
@@ -589,8 +550,8 @@ label[title] {
 	display: none;
 	box-sizing: border-box;
 	width: 100%;
-	margin-top: 10px;
-	padding: 10px;
+	margin-top: var(--uploader-space);
+	padding: var(--uploader-space);
 	background: var(--uploader-bg);
 	border: 1px solid var(--uploader-border);
 	border-radius: 4px;
@@ -606,16 +567,12 @@ label[title] {
 	font-size: 12px;
 }
 
-/* ==========================================================================
-   10. Export / import actions
-   ========================================================================== */
-
 #export-buttons {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: .5rem;
+	gap: var(--space-3);
 	align-items: stretch;
-	margin-bottom: .6rem;
+	margin-bottom: var(--export-bottom-margin);
 	padding: 0;
 }
 
@@ -626,7 +583,7 @@ label[title] {
 
 #export-buttons .btn {
 	width: 100%;
-	min-height: 2.25rem;
+	min-height: var(--export-control-min-height);
 	font-weight: bold;
 }
 
@@ -641,7 +598,6 @@ label[title] {
 	background: var(--action-download-bg-hover);
 }
 
-/* the Export/Import toggles are structural: no button chrome of their own */
 .data-action {
 	padding: 0;
 	background: transparent;
@@ -658,10 +614,6 @@ label[title] {
 	color: var(--action-menu-fg);
 	background: var(--action-menu-bg-hover);
 }
-
-/* ==========================================================================
-   11. Dropdown menus
-   ========================================================================== */
 
 .dropdown-container {
 	position: relative;
@@ -681,7 +633,7 @@ label[title] {
 	top: 100%;
 	left: 0;
 	min-width: 100%;
-	padding: 4px 0;
+	padding: var(--menu-padding);
 	color: var(--menu-fg);
 	background: var(--menu-bg);
 	border: 1px solid var(--menu-border);
@@ -697,7 +649,7 @@ label[title] {
 	display: block;
 	width: 100%;
 	min-height: 0;
-	padding: 6px 8px;
+	padding: var(--menu-item-padding);
 	color: var(--menu-fg);
 	background: none;
 	border: 0;
@@ -712,15 +664,6 @@ label[title] {
 .dropdown-item:hover {
 	background: var(--menu-item-hover-bg);
 }
-
-/* ==========================================================================
-   12. Modals
-
-   One pattern, three surfaces:
-     .modal-overlay + .modal-dialog  - paste/import dialog
-     .modal-overlay + .changelog-modal - changelog (version.js)
-     .modal-overlay + .category-editor-form - category editor
-   ========================================================================== */
 
 .modal-overlay {
 	display: flex;
@@ -845,10 +788,6 @@ label[title] {
 	margin: .75rem 0 0;
 }
 
-/* ==========================================================================
-   13. Canvas overlays
-   ========================================================================== */
-
 #coordinates-tab {
 	position: absolute;
 	top: 10px;
@@ -923,10 +862,6 @@ label[title] {
 	accent-color: var(--accent);
 }
 
-/* ==========================================================================
-   14. Version badge
-   ========================================================================== */
-
 #version {
 	position: fixed;
 	right: 0;
@@ -941,10 +876,6 @@ label[title] {
 	user-select: none;
 }
 
-/* ==========================================================================
-   15. Utilities
-   ========================================================================== */
-
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -957,10 +888,6 @@ label[title] {
 	border: 0;
 }
 
-/* ==========================================================================
-   16. Responsive
-   ========================================================================== */
-
 @media (max-width: 1225px) {
 	#app-shell {
 		grid-template-columns: 1fr;
@@ -970,7 +897,7 @@ label[title] {
 		position: static;
 		flex-flow: row wrap;
 		max-width: 100%;
-		padding: .75rem;
+		padding: var(--space-4);
 	}
 
 	#theme-selector-container,
@@ -998,12 +925,12 @@ label[title] {
 	#ui-container {
 		flex-flow: column nowrap;
 		max-width: 100%;
-		padding: .5rem;
+		padding: var(--space-3);
 	}
 
 	.control-section {
-		padding: .5rem;
-		margin-bottom: .5rem;
+		padding: var(--space-3);
+		margin-bottom: var(--space-3);
 	}
 
 	.tab-list {
@@ -1013,7 +940,7 @@ label[title] {
 	}
 
 	#theme-selector-container {
-		padding: .5rem;
+		padding: var(--space-3);
 	}
 
 	#theme-select {

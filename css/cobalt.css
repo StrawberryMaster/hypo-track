@@ -1,6 +1,36 @@
 /* Cobalt theme */
 
 body[data-theme="cobalt"] {
+	--space-1: .15rem;
+	--space-2: .1875rem;
+	--space-3: .375rem;
+	--space-4: .5625rem;
+	--space-5: .75rem;
+	--control-padding-y: .28rem;
+	--control-padding-x: .45rem;
+	--control-min-height: 1.65rem;
+	--export-control-min-height: 1.95rem;
+	--control-row-gap: .26rem;
+	--tab-padding-y: .36rem;
+	--tab-padding-x: .15rem;
+	--input-padding: .24rem;
+	--select-margin: .11rem .1875rem;
+	--tools-heading-margin-bottom: .49rem;
+	--tools-heading-padding-bottom: .26rem;
+	--browser-header-gap: 4px;
+	--browser-path-padding: 3px 6px;
+	--browser-margin: 4px 0;
+	--browser-item-gap: 4.5px;
+	--browser-item-padding: 3px 6px;
+	--category-gap: .3rem;
+	--sub-padding: .075rem 0;
+	--category-row-gap: 1.5px;
+	--small-control-padding: 1.5px 3px;
+	--small-control-margin-left: 3px;
+	--uploader-space: 7.5px;
+	--export-bottom-margin: .45rem;
+	--menu-padding: 3px 0;
+	--menu-item-padding: 4.5px 6px;
 	--font-family: Georgia, "Times New Roman", serif;
 	--page-bg: linear-gradient(to bottom, #0a192f, #172a45);
 	--page-fg: #ccd6f6;
@@ -12,7 +42,7 @@ body[data-theme="cobalt"] {
 	--panel-border: #233554;
 	--panel-radius: .2rem;
 
-	--card-bg: #0a192f;
+	--card-bg: #11151a;
 	--card-border: #233554;
 	--card-radius: .2rem;
 	--card-heading-fg: #64ffda;
@@ -96,11 +126,4 @@ body[data-theme="cobalt"] {
 
 	--danger-fg: #ffc7C7;
 	--scrollbar-thumb: #233554;
-}
-
-/* flourish: inputs get a little more breathing room than the default */
-body[data-theme="cobalt"] #ui-container input[type="text"],
-body[data-theme="cobalt"] #ui-container input[type="number"],
-body[data-theme="cobalt"] #ui-container select {
-	padding: 4px;
 }

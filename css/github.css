@@ -2,6 +2,37 @@
    original theme from kingnoahrules @ https://github.com/kingnoahrules/hypo-track */
 
 body[data-theme="github"] {
+	--text-transform: lowercase;
+	--space-1: .1rem;
+	--space-2: .125rem;
+	--space-3: .25rem;
+	--space-4: .375rem;
+	--space-5: .5rem;
+	--control-padding-y: .2rem;
+	--control-padding-x: .3rem;
+	--control-min-height: 1.5rem;
+	--export-control-min-height: 1.7rem;
+	--control-row-gap: .175rem;
+	--tab-padding-y: .225rem;
+	--tab-padding-x: .1rem;
+	--input-padding: .15rem;
+	--select-margin: .075rem .125rem;
+	--tools-heading-margin-bottom: .325rem;
+	--tools-heading-padding-bottom: .175rem;
+	--browser-header-gap: 3px;
+	--browser-path-padding: 2px 4px;
+	--browser-margin: 2.5px 0;
+	--browser-item-gap: 3px;
+	--browser-item-padding: 2px 4px;
+	--category-gap: .2rem;
+	--sub-padding: .05rem 0;
+	--category-row-gap: 1px;
+	--small-control-padding: 1px 2px;
+	--small-control-margin-left: 2px;
+	--uploader-space: 5px;
+	--export-bottom-margin: .3rem;
+	--menu-padding: 2px 0;
+	--menu-item-padding: 3px 4px;
 	--font-family: monospace, monospace;
 	--page-bg: linear-gradient(#010409, #11171f);
 	--page-fg: #ffffff;
