@@ -1,10 +1,186 @@
+/* ==========================================================================
+   HypoTrack base stylesheet
+
+   This file is BOTH the base layer and the default theme ("vaporwave").
+   Everything structural lives here exactly once; colours come from the
+   custom properties in the token block below.
+
+   Theme contract
+   --------------
+   A theme file (css/<name>.css) must do only two things:
+     1. override tokens on body[data-theme="<name>"]
+     2. add optional flourishes (transforms, gradients, fonts)
+
+   It must NOT re-declare layout, responsive rules, or component
+   structure. Anything a theme needs to colour is already a token.
+
+   To add a theme: copy a small file, set the tokens, add an <option> to
+   #theme-select in index.html.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Tokens
+   --------------------------------------------------------------------------
+   Every colour, font and border in the app resolves through these. The
+   values below are the vaporwave defaults.
+   ========================================================================== */
+
+:root {
+	/* page */
+	--font-family: "Comic Sans MS", Arial, sans-serif;
+	/* The hot-pink stop is part of the original Vaporwave palette. */
+	--page-bg: linear-gradient(#00FFFF, #FF69B4);
+	--page-fg: #000080;
+	--link-fg: #FF4500;
+	--link-fg-hover: #000080;
+	--link-underline: #000080;
+
+	/* sidebar shell */
+	--panel-bg: #FF69B4;
+	--panel-fg: inherit;
+	--panel-border: #000080;
+	--panel-radius: .2rem .8rem;
+
+	/* cards (.control-section) */
+	--card-bg: #FFFF00;
+	--card-border: #000080;
+	--card-fg: inherit;
+	--card-radius: .4rem;
+	--card-heading-fg: inherit;
+	--card-sub-border: rgba(0, 0, 0, .22);
+
+	/* tools tab cards keep a light, high-contrast treatment in vaporwave */
+	--tool-card-bg: rgba(255, 255, 255, .72);
+	--tool-card-fg: #17212b;
+	--tool-card-border: rgba(0, 0, 0, .38);
+	--tool-heading-fg: #17212b;
+
+/* controls: buttons, selects, inputs */
+	--control-bg: #FF69B4;
+	--control-fg: #000080;
+	--control-border: #000080;
+	--control-hover-bg: #FFFF00;
+	--control-fg-hover: inherit;
+	--control-disabled-fg: rgba(0, 0, 80, .75);
+	--control-radius: .2rem;
+	--input-bg: #FFFF00;
+	--input-fg: #000080;
+	--input-border: #000080;
+	--input-placeholder-fg: rgba(0, 0, 80, .75);
+	--option-bg: #FFFF00;
+	--option-fg: #000080;
+	--focus-ring: #005fcc;
+
+	/* tab strip */
+	/* a light wash, not a dark one: navy needs a pale backdrop for Lc 75 */
+	--tablist-bg: rgba(255, 255, 255, .45);
+	--tablist-border: rgba(0, 0, 0, .38);
+	--tab-fg: inherit;
+	--tab-active-bg: #FFFF00;
+	--tab-active-fg: #000080;
+
+	/* season browser */
+	--list-bg: #f9f9f9;
+	--list-border: #ccc;
+	--list-fg: #000080;
+	--list-item-border: #eee;
+	--list-item-hover-bg: #e9e9e9;
+	--list-item-selected-bg: #abcbff;
+	--list-item-selected-fg: #000;
+	--list-path-bg: #eee;
+	--list-path-fg: #4f4f4f;
+
+	/* custom category rows */
+	--cat-item-bg: #eee;
+
+	/* map upload sub-panel */
+	--uploader-bg: rgba(255, 255, 255, .86);
+	--uploader-border: rgba(0, 0, 0, .22);
+
+	/* dropdown menus */
+	--menu-bg: #f9f9f9;
+	--menu-border: #ccc;
+	--menu-fg: #000;
+	--menu-item-hover-bg: #e9e9e9;
+
+	/* export / import action buttons */
+	--action-download-bg: #1769aa;
+	--action-download-bg-hover: #0e4f83;
+	--action-download-fg: #fff;
+	--action-menu-bg: #334e68;
+	--action-menu-bg-hover: #243b53;
+	--action-menu-fg: #fff;
+	--action-fg: #000080;
+
+	/* modals */
+	--overlay: rgba(0, 0, 0, .55);
+	--modal-bg: #FF69B4;
+	--modal-fg: #000080;
+	--modal-border: #000080;
+	--modal-heading-fg: inherit;
+	--modal-control-bg: #FFFF00;
+	--modal-control-fg: #000080;
+	--modal-control-border: #000080;
+	--modal-note-fg: #000080;
+	/* links inside a modal sit on --modal-bg, not --page-bg; they need their
+	   own token because a theme's page and modal can be opposite polarity */
+	--modal-link-fg: #FF4500;
+
+	/* canvas overlays (coordinates readout, zoom) */
+	--overlay-bg: rgba(0, 0, 0, .8);
+	--overlay-fg: #fff;
+	--overlay-muted: #ccc;
+	--overlay-zoom-bg: rgba(0, 0, 0, .6);
+	--overlay-zoom-btn-bg: #2c2c2c;
+	--overlay-zoom-btn-border: #555;
+	--accent: #6ec1ea;
+
+	/* version badge */
+	--badge-bg: #FFFF00;
+	--badge-fg: #000080;
+	--badge-border: #000080;
+	--badge-radius: 0;
+
+	/* misc */
+	--danger-fg: #8b1e1e;
+	--scrollbar-thumb: rgba(0, 0, 128, .4);
+}
+
+/* ==========================================================================
+   2. Page shell
+   ========================================================================== */
+
 body {
-	background: #00FFFF;
-	background: linear-gradient(#00FFFF, #FF69B4);
-	font-family: "Comic Sans MS", "Arial", sans-serif;
-	color: #000080;
 	margin: 0;
 	min-height: 100vh;
+	/* --page-bg takes any <background> value, colour or gradient */
+	background: var(--page-bg, #fff);
+	color: var(--page-fg);
+	font-family: var(--font-family);
+}
+
+a {
+	display: inline-block;
+	color: var(--link-fg);
+	font-weight: bold;
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--link-fg-hover);
+}
+
+/* underline grows from the centre on hover */
+a::after {
+	display: block;
+	border-bottom: .15rem solid var(--link-underline);
+	content: '';
+	transform: scaleX(0);
+	transition: transform 300ms;
+}
+
+a:hover::after {
+	transform: scaleX(1);
 }
 
 #app-shell {
@@ -13,118 +189,6 @@ body {
 	gap: 1.25rem;
 	align-items: start;
 	padding: 1rem;
-}
-
-a {
-	color: #FF4500;
-	display: inline-block;
-	text-decoration: none;
-	font-weight: bold;
-}
-
-select {
-	margin: .15rem .25rem;
-}
-
-label[title] {
-    border-bottom: 1px dotted #999;
-    cursor: help;
-}
-
-#version {
-	position: fixed;
-	bottom: 0;
-	right: 0;
-	color: #000080;
-	padding: .4rem;
-	z-index: 100;
-	user-select: none;
-	background-color: #FFFF00;
-	border: .15rem solid #000080;
-	font-size: 12px;
-}
-
-a:after {
-	display: block;
-	content: '';
-	border-bottom: .15rem solid #000080;
-	transform: scaleX(0);
-	transition: transform 300ms;
-}
-.modal-overlay {
-	position: fixed;
-	inset: 0;
-	z-index: 1000;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 1rem;
-	background: rgba(0, 0, 0, .55);
-}
-
-.modal-dialog {
-	width: min(42rem, 100%);
-	box-sizing: border-box;
-	padding: 1rem;
-	color: inherit;
-	background: #FF69B4;
-	border: .15rem solid #000080;
-	border-radius: .2rem .8rem;
-	box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
-}
-
-.modal-dialog h3 {
-	margin: 0 0 .75rem;
-}
-
-.import-textarea {
-	display: block;
-	width: 100%;
-	min-height: 16rem;
-	box-sizing: border-box;
-	resize: vertical;
-	padding: .65rem;
-	color: inherit;
-	background: rgba(255, 255, 255, .85);
-	border: .1rem solid currentColor;
-	font: 0.9rem/1.4 monospace;
-}
-
-.modal-actions {
-	display: flex;
-	justify-content: flex-end;
-	gap: .5rem;
-	margin: .75rem 0 0;
-}
-
-@media (max-width: 768px) {
-	.modal-dialog {
-		padding: .75rem;
-	}
-
-	.import-textarea {
-		min-height: 12rem;
-	}
-}
-
-a:hover,
-a#version:hover {
-	color: #000080;
-	transform-origin: 50% 50%;
-}
-
-a:hover:after {
-	transform: scaleX(1);
-}
-
-ul {
-	list-style: none;
-	text-align: center;
-	padding: 0;
-}
-
-ul li {
-	padding: 5px 0;
 }
 
 #canvas-container {
@@ -139,7 +203,16 @@ ul li {
 	display: block;
 	width: 100%;
 	height: 100%;
+
+	/* own compositing layer: keeps map panning smooth */
+	will-change: transform;
+	transform: translate3d(0, 0, 0);
+	-webkit-transform: translate3d(0, 0, 0);
 }
+
+/* ==========================================================================
+   3. Sidebar shell
+   ========================================================================== */
 
 #ui-container {
 	display: flex;
@@ -149,103 +222,728 @@ ul li {
 	min-width: 0;
 	width: 100%;
 	box-sizing: border-box;
-	background-color: #FF69B4;
-	border: .15rem solid #000080;
-	padding: 1rem;
-	border-radius: .2rem .8rem;
 	max-width: 25dvw;
+	padding: 1rem;
+	background: var(--panel-bg);
+	color: var(--panel-fg);
+	border: .15rem solid var(--panel-border);
+	border-radius: var(--panel-radius);
 }
 
-#ui-container button,
-#ui-container select {
-	min-height: 1.9rem;
+#theme-selector-container {
+	margin-bottom: 1rem;
+	padding: .75rem;
+	text-align: center;
+	background: var(--card-bg);
+	border: .15rem solid var(--card-border);
+	border-radius: var(--card-radius);
 }
 
-#ui-container input[type="checkbox"] {
-	min-height: 0;
+#theme-select {
+	background: var(--control-bg);
+	color: var(--control-fg);
+	border: .15rem solid var(--control-border);
+	border-radius: var(--control-radius);
+	font-weight: bold;
 }
 
-#ui-container button:focus-visible,
-#ui-container select:focus-visible,
-#ui-container input:focus-visible,
-#theme-select:focus-visible,
-#zoom-controls button:focus-visible,
-#zoom-slider:focus-visible {
-	outline: 3px solid #005fcc;
-	outline-offset: 2px;
+#theme-select option,
+#ui-container option {
+	background: var(--option-bg);
+	color: var(--option-fg);
 }
+
+/* ==========================================================================
+   4. Cards
+
+   .control-section  - a boxed card (the only card class)
+   .control-sub      - a flat block inside a card, no chrome
+   .control-row      - a horizontal button row inside a card
+   .control-section--tools - maps/export card, light and high-contrast
+   ========================================================================== */
+
+.control-section {
+	margin-bottom: .75rem;
+	padding: .75rem;
+	background: var(--card-bg);
+	border: .15rem solid var(--card-border);
+	border-radius: var(--card-radius);
+}
+
+.control-section > *:last-child {
+	margin-bottom: 0;
+}
+
+.control-section h3,
+.control-section h4 {
+	margin: .2rem 0 .5rem;
+	color: var(--card-heading-fg);
+}
+
+.control-section h3 {
+	font-size: 1rem;
+	line-height: 1.2;
+}
+
+.control-section h4 {
+	font-size: .9rem;
+	border-bottom: 1px solid var(--card-sub-border);
+	padding-bottom: .2rem;
+}
+
+/* last card in a tab panel has no trailing gap */
+.tab-panel > .control-section:last-child {
+	margin-bottom: 0;
+}
+
+.control-sub {
+	margin-bottom: .5rem;
+	padding: .1rem 0;
+}
+
+.control-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35rem;
+	margin-bottom: .5rem;
+	padding: 0;
+}
+
+.control-row > * {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+
+.control-sub:last-child,
+.control-row:last-child {
+	margin-bottom: 0;
+}
+
+.control-section--tools {
+	background: var(--tool-card-bg);
+	color: var(--tool-card-fg);
+	border-color: var(--tool-card-border);
+}
+
+.control-section--tools h3 {
+	margin-bottom: .65rem;
+	padding-bottom: .35rem;
+	color: var(--tool-heading-fg);
+	border-bottom: 1px solid var(--card-sub-border);
+}
+
+/* ==========================================================================
+   5. Tab strip
+   ========================================================================== */
 
 .tab-list {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: .25rem;
-	margin-bottom: .75rem;
 	width: 100%;
 	min-width: 0;
-	overflow: hidden;
-	padding: .25rem;
-	border: 1px solid rgba(0, 0, 0, .35);
-	border-radius: .35rem;
-	background: rgba(255, 255, 255, .28);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
-}
-
-body #ui-container > .tab-list,
-body #ui-container > .tab-panels {
 	box-sizing: border-box;
-	padding: 0;
-	margin-left: 0;
-	margin-right: 0;
-	border: 0;
-	background: transparent;
-}
-
-body[data-theme] #ui-container > .tab-list {
-	background: rgba(0, 0, 0, .14) !important;
-	border-color: rgba(0, 0, 0, .38) !important;
+	margin: 0 0 .75rem;
+	padding: .25rem;
+	overflow: hidden;
+	background: var(--tablist-bg);
+	border: 1px solid var(--tablist-border);
+	border-radius: .35rem;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
 }
 
 .tab-panels {
 	width: 100%;
+	box-sizing: border-box;
 }
 
 .tab-button {
 	min-width: 0;
+	margin: 0;
+	padding: .45rem .2rem;
+	overflow: hidden;
+	color: var(--tab-fg);
+	background: transparent;
 	border: 0;
 	border-bottom: 3px solid transparent;
-	background: transparent;
-	color: inherit;
+	border-radius: .2rem;
 	font: inherit;
 	font-weight: bold;
-	padding: .45rem .2rem;
-	white-space: nowrap;
-	overflow: hidden;
 	text-overflow: ellipsis;
+	white-space: nowrap;
 	cursor: pointer;
-	border-radius: .2rem;
 }
 
 .tab-button.active {
+	color: var(--tab-active-fg);
+	background: var(--tab-active-bg);
 	border-bottom-color: currentColor;
-	background: rgba(255, 255, 255, .55);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
-}
-
-body[data-theme] #ui-container > .tab-list .tab-button {
-	background: transparent !important;
-}
-
-body[data-theme] #ui-container > .tab-list .tab-button.active {
-	background: rgba(255, 255, 255, .72) !important;
 }
 
 .tab-panel[hidden] {
 	display: none;
 }
 
-.tab-panel > div:last-child {
-	margin-bottom: 0;
+/* ==========================================================================
+   6. Form controls
+   ========================================================================== */
+
+/* Chrome for action buttons. Deliberately scoped to .btn rather than
+   `#ui-container button`: an id selector here would outrank .tab-button.active
+   and .dropdown-item and repaint them as ordinary buttons. Every action button
+   the app creates carries .btn (see button() in ui.js). */
+.btn {
+	min-height: 1.9rem;
+	padding: .35rem .6rem;
+	color: var(--control-fg);
+	background: var(--control-bg);
+	border: .1rem solid var(--control-border);
+	border-radius: var(--control-radius);
+	font-family: inherit;
+	font-size: .85rem;
+	cursor: pointer;
 }
+
+.btn:hover:not(:disabled) {
+	color: var(--control-fg-hover);
+	background: var(--control-hover-bg);
+}
+
+.btn:disabled {
+	color: var(--control-disabled-fg);
+	background: var(--control-bg);
+	border-color: var(--control-border);
+	cursor: not-allowed;
+}
+
+.btn-small {
+	min-height: 0;
+	padding: 2px 4px;
+	margin-left: 4px;
+	font-size: 10px;
+}
+
+#ui-container select {
+	min-height: 1.9rem;
+}
+
+#ui-container select,
+#ui-container input[type="text"],
+#ui-container input[type="number"],
+#ui-container input[type="file"] {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: .3rem;
+	color: var(--input-fg);
+	background: var(--input-bg);
+	border: .1rem solid var(--input-border);
+	border-radius: var(--control-radius);
+	font-family: inherit;
+	font-size: .85rem;
+}
+
+#ui-container select {
+	margin: .15rem .25rem;
+	background: var(--control-bg);
+	color: var(--control-fg);
+}
+
+#ui-container input[type="text"] {
+	width: 100%;
+}
+
+#ui-container input::placeholder {
+	color: var(--input-placeholder-fg);
+}
+
+#ui-container input[type="checkbox"] {
+	min-height: 0;
+	accent-color: var(--accent);
+}
+
+#ui-container label {
+	display: inline-block;
+	margin: .2rem 0;
+	cursor: pointer;
+}
+
+/* dotted underline marks a control that has a title/tooltip */
+label[title] {
+	border-bottom: 1px dotted currentColor;
+	cursor: help;
+}
+
+#ui-container :focus-visible,
+#zoom-controls :focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ==========================================================================
+   7. Season browser
+   ========================================================================== */
+
+#browser-header {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: .5rem 0;
+}
+
+#browser-path {
+	flex-grow: 1;
+	padding: 4px 8px;
+	overflow: hidden;
+	color: var(--list-path-fg);
+	background: var(--list-path-bg);
+	border-radius: 3px;
+	font-weight: bold;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#browser-back-btn {
+	flex: 0 0 auto;
+	width: auto;
+	min-width: 2.2rem;
+}
+
+#season-browser {
+	height: 150px;
+	margin: 5px 0;
+	overflow-y: auto;
+	color: var(--list-fg);
+	background: var(--list-bg);
+	border: 1px solid var(--list-border);
+	border-radius: 3px;
+}
+
+.browser-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px;
+	border-bottom: 1px solid var(--list-item-border);
+	cursor: pointer;
+	user-select: none;
+}
+
+.browser-item:last-child {
+	border-bottom: none;
+}
+
+.browser-item:hover {
+	background: var(--list-item-hover-bg);
+}
+
+.browser-item.selected {
+	color: var(--list-item-selected-fg);
+	background: var(--list-item-selected-bg);
+	font-weight: bold;
+}
+
+.folder-item::before {
+	content: '\1F4C1';
+}
+
+.season-item::before {
+	content: '\1F300';
+}
+
+/* ==========================================================================
+   8. Custom category list
+   ========================================================================== */
+
+#custom-category-list:empty {
+	display: none;
+}
+
+.custom-cat-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .4rem;
+	margin-bottom: 2px;
+	padding: 4px;
+	background: var(--cat-item-bg);
+	border-left: 5px solid var(--accent);
+	border-radius: 3px;
+}
+
+/* ==========================================================================
+   9. Map uploader
+   ========================================================================== */
+
+.map-action {
+	width: 100%;
+	margin: .25rem 0;
+}
+
+.map-delete-action {
+	color: var(--danger-fg);
+}
+
+#map-uploader {
+	display: none;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 10px;
+	padding: 10px;
+	background: var(--uploader-bg);
+	border: 1px solid var(--uploader-border);
+	border-radius: 4px;
+}
+
+#map-uploader input[type="text"] {
+	width: 100%;
+}
+
+#map-name-error {
+	display: block;
+	color: var(--danger-fg);
+	font-size: 12px;
+}
+
+/* ==========================================================================
+   10. Export / import actions
+   ========================================================================== */
+
+#export-buttons {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: .5rem;
+	align-items: stretch;
+	margin-bottom: .6rem;
+	padding: 0;
+}
+
+#export-buttons > * {
+	min-width: 0;
+	margin: 0;
+}
+
+#export-buttons .btn {
+	width: 100%;
+	min-height: 2.25rem;
+	font-weight: bold;
+}
+
+.download-action {
+	color: var(--action-download-fg);
+	background: var(--action-download-bg);
+	border-color: var(--action-download-bg);
+}
+
+.download-action:hover:not(:disabled) {
+	color: var(--action-download-fg);
+	background: var(--action-download-bg-hover);
+}
+
+/* the Export/Import toggles are structural: no button chrome of their own */
+.data-action {
+	padding: 0;
+	background: transparent;
+	border: 0;
+}
+
+.data-action > .dropdown-toggle {
+	color: var(--action-menu-fg);
+	background: var(--action-menu-bg);
+	border-color: var(--action-menu-bg);
+}
+
+.data-action > .dropdown-toggle:hover {
+	color: var(--action-menu-fg);
+	background: var(--action-menu-bg-hover);
+}
+
+/* ==========================================================================
+   11. Dropdown menus
+   ========================================================================== */
+
+.dropdown-container {
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.dropdown-container > .btn {
+	width: 100%;
+}
+
+.dropdown-menu {
+	display: none;
+	position: absolute;
+	z-index: 20;
+	top: 100%;
+	left: 0;
+	min-width: 100%;
+	padding: 4px 0;
+	color: var(--menu-fg);
+	background: var(--menu-bg);
+	border: 1px solid var(--menu-border);
+	border-radius: 3px;
+	box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+}
+
+.dropdown-menu.show {
+	display: block;
+}
+
+.dropdown-item {
+	display: block;
+	width: 100%;
+	min-height: 0;
+	padding: 6px 8px;
+	color: var(--menu-fg);
+	background: none;
+	border: 0;
+	border-radius: 0;
+	font-family: inherit;
+	font-size: .8rem;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.dropdown-item:hover {
+	background: var(--menu-item-hover-bg);
+}
+
+/* ==========================================================================
+   12. Modals
+
+   One pattern, three surfaces:
+     .modal-overlay + .modal-dialog  - paste/import dialog
+     .modal-overlay + .changelog-modal - changelog (version.js)
+     .modal-overlay + .category-editor-form - category editor
+   ========================================================================== */
+
+.modal-overlay {
+	display: flex;
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	background: var(--overlay);
+	opacity: 0;
+	transition: opacity .2s ease;
+}
+
+.modal-overlay[hidden] {
+	display: none;
+}
+
+.modal-overlay.visible {
+	opacity: 1;
+}
+
+.modal-dialog,
+.changelog-modal,
+.category-editor-form {
+	box-sizing: border-box;
+	width: min(42rem, 100%);
+	max-height: 80vh;
+	overflow-y: auto;
+	padding: 1rem;
+	color: var(--modal-fg);
+	background: var(--modal-bg);
+	border: .15rem solid var(--modal-border);
+	border-radius: var(--modal-radius, .2rem .8rem);
+	box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
+}
+
+.modal-dialog h3,
+.changelog-modal h3,
+.category-editor-form h3,
+.category-editor-form h4 {
+	margin: 0 0 .75rem;
+	color: var(--modal-heading-fg);
+}
+
+.category-editor-form {
+	width: min(22rem, 100%);
+}
+
+.category-editor-form label {
+	display: block;
+	margin-bottom: .6rem;
+	color: var(--modal-fg);
+}
+
+.category-editor-form input[type="text"],
+.category-editor-form input[type="number"] {
+	box-sizing: border-box;
+	width: 100%;
+	padding: .3rem;
+	color: var(--modal-control-fg);
+	background: var(--modal-control-bg);
+	border: .1rem solid var(--modal-control-border);
+	border-radius: var(--control-radius);
+}
+
+.modal-note {
+	margin: 0 0 .75rem;
+	color: var(--modal-note-fg);
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.modal-note a {
+	color: var(--modal-link-fg);
+}
+
+.changelog-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	padding: 0 8px;
+	color: inherit;
+	background: none;
+	border: none;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: .6;
+}
+
+.changelog-close:hover {
+	opacity: 1;
+}
+
+.changelog-content {
+	margin-top: 20px;
+	color: var(--modal-fg);
+	font-family: monospace, monospace;
+	font-size: .8rem;
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+.import-textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 16rem;
+	padding: .65rem;
+	resize: vertical;
+	color: var(--modal-fg);
+	background: var(--modal-control-bg);
+	border: .1rem solid var(--modal-control-border);
+	font: .9rem/1.4 monospace, monospace;
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: .5rem;
+	margin: .75rem 0 0;
+}
+
+/* ==========================================================================
+   13. Canvas overlays
+   ========================================================================== */
+
+#coordinates-tab {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 5;
+	min-width: 120px;
+	padding: .6em .2em;
+	color: var(--overlay-fg);
+	background: var(--overlay-bg);
+	border-radius: .2em;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 12px;
+	text-align: center;
+	pointer-events: none;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+	backdrop-filter: blur(5px);
+	transition: opacity .2s ease;
+	will-change: opacity;
+}
+
+#coordinates-tab.hidden {
+	opacity: 0;
+}
+
+.coord-label {
+	margin-bottom: 2px;
+	color: var(--overlay-muted);
+	font-size: 10px;
+}
+
+.coord-value {
+	font-size: 11px;
+	font-weight: bold;
+}
+
+#zoom-controls {
+	display: flex;
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	z-index: 5;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	color: var(--overlay-fg);
+	background: var(--overlay-zoom-bg);
+	border-radius: 6px;
+	user-select: none;
+	backdrop-filter: blur(3px);
+	transform: translate3d(0, 0, 0);
+	will-change: transform;
+}
+
+#zoom-controls button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	color: var(--overlay-fg);
+	background: var(--overlay-zoom-btn-bg);
+	border: 1px solid var(--overlay-zoom-btn-border);
+	border-radius: 4px;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+#zoom-slider {
+	width: 140px;
+	accent-color: var(--accent);
+}
+
+/* ==========================================================================
+   14. Version badge
+   ========================================================================== */
+
+#version {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	z-index: 100;
+	padding: .4rem;
+	color: var(--badge-fg);
+	background: var(--badge-bg);
+	border: .15rem solid var(--badge-border);
+	border-radius: var(--badge-radius);
+	font-size: 12px;
+	user-select: none;
+}
+
+/* ==========================================================================
+   15. Utilities
+   ========================================================================== */
 
 .sr-only {
 	position: absolute;
@@ -259,142 +957,15 @@ body[data-theme] #ui-container > .tab-list .tab-button.active {
 	border: 0;
 }
 
-.control-section {
-	padding: .65rem;
-}
-
-.control-section h3 {
-	font-size: 1rem;
-	line-height: 1.2;
-}
-
-body #ui-container #maps-container,
-body #ui-container #export-container {
-	background: rgba(255, 255, 255, .72) !important;
-	color: #17212b;
-	border: 1px solid rgba(0, 0, 0, .38);
-	box-shadow: 0 2px 5px rgba(0, 0, 0, .16);
-}
-
-body #ui-container #maps-container h3,
-body #ui-container #export-container h3 {
-	color: #17212b;
-	margin: 0 0 .65rem;
-	padding-bottom: .35rem;
-	border-bottom: 1px solid rgba(0, 0, 0, .22);
-}
-
-body #ui-container #maps-container > label,
-body #ui-container #export-container > label {
-	display: inline-block;
-	margin: .2rem 0;
-}
-
-body #ui-container #maps-container > select,
-body #ui-container #export-container select {
-	max-width: 100%;
-}
-
-body #ui-container #maps-container .map-action {
-	margin: .25rem 0;
-	width: 100%;
-}
-
-body #ui-container #maps-container .map-delete-action {
-	color: #8b1e1e;
-}
-
-body #ui-container #export-container #export-buttons {
-	display: grid !important;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: .5rem;
-	align-items: stretch;
-	margin-bottom: .6rem;
-}
-
-body #ui-container #export-container #export-buttons > *,
-body #ui-container #export-container #export-buttons .btn,
-body #ui-container #export-container #export-buttons .dropdown-container {
-	min-width: 0;
-	margin: 0;
-}
-
-body #ui-container #export-container #export-buttons .data-action {
-	padding: 0;
-	border: 0;
-	background: transparent !important;
-}
-
-body #ui-container #export-container #export-buttons .btn,
-body #ui-container #export-container #export-buttons .dropdown-toggle {
-	width: 100%;
-	min-height: 2.25rem;
-	font-weight: bold;
-}
-
-body #ui-container #export-container #export-buttons .download-action {
-	background: #1769aa;
-	color: #fff;
-}
-
-body #ui-container #export-container #export-buttons .download-action:hover {
-	background: #0e4f83;
-}
-
-body #ui-container #export-container #export-buttons .data-action .dropdown-toggle {
-	background: #334e68;
-	color: #fff;
-}
-
-body #ui-container #export-container #export-buttons .data-action .dropdown-toggle:hover {
-	background: #243b53;
-}
-
-#export-container > div:not(#export-buttons) {
-	background: rgba(255, 255, 255, .65);
-	border-radius: .25rem;
-	padding: .4rem .5rem;
-}
-
-#map-uploader {
-	box-sizing: border-box;
-	width: 100%;
-	background: rgba(255, 255, 255, .86) !important;
-	border: 1px solid rgba(0, 0, 0, .22) !important;
-	padding: .65rem !important;
-}
-
-body #ui-container #map-uploader > div {
-	display: flex;
-	gap: .4rem;
-	margin: .6rem 0 0;
-	padding: 0;
-	border: 0;
-	background: transparent !important;
-}
-
-#map-uploader input[type="text"],
-#map-uploader input[type="file"] {
-	box-sizing: border-box;
-	max-width: 100%;
-	margin: .25rem 0;
-}
-
-#map-uploader input[type="text"] {
-	width: 100%;
-}
-
-body #ui-container #map-uploader button {
-	flex: 1;
-	margin: 0;
-}
+/* ==========================================================================
+   16. Responsive
+   ========================================================================== */
 
 @media (max-width: 1225px) {
 	#app-shell {
 		grid-template-columns: 1fr;
 	}
 
-	/* Enhanced layout for medium screens */
 	#ui-container {
 		position: static;
 		flex-flow: row wrap;
@@ -402,285 +973,63 @@ body #ui-container #map-uploader button {
 		padding: .75rem;
 	}
 
-	#ui-container > #theme-selector-container,
-	#ui-container > .tab-list,
-	#ui-container > .tab-panels {
+	#theme-selector-container,
+	.tab-list,
+	.tab-panels {
 		flex: 1 1 100%;
 		max-width: 100%;
 	}
 
-	#undo-redo, #export-buttons {
-		flex-direction: row;
-	}
-
-	#undo-redo .btn, #export-buttons .btn {
-		margin: 0 .5rem;
+	#ui-container .control-section {
+		flex: 1 1 18rem;
 	}
 
 	body {
-		font-size: 16px;
-	}
-
-	#ui-container div {
-		padding: .65rem;
-		margin-bottom: .65rem;
-	}
-
-	#theme-selector-container {
-		padding: 1rem;
-	}
-
-	#theme-select {
 		font-size: 16px;
 	}
 }
 
 @media (max-width: 768px) {
 	#app-shell {
-		padding: .65rem;
 		gap: .75rem;
+		padding: .65rem;
 	}
 
 	#ui-container {
 		flex-flow: column nowrap;
 		max-width: 100%;
-		padding: 0.5rem;
+		padding: .5rem;
+	}
+
+	.control-section {
+		padding: .5rem;
+		margin-bottom: .5rem;
 	}
 
 	.tab-list {
 		position: sticky;
 		top: 0;
-		z-index: 2;
-		background: inherit;
+		z-index: 10;
 	}
 
-	#undo-redo, #export-buttons {
-		flex-direction: column;
+	#theme-selector-container {
+		padding: .5rem;
 	}
 
-	#undo-redo .btn, #export-buttons .btn {
-		margin: 0.25rem 0;
-		width: 100%;
+	#theme-select {
+		font-size: 16px;
 	}
 
-	#undo-redo {
-		flex-direction: column;
+	.modal-dialog,
+	.changelog-modal {
+		padding: .75rem;
 	}
 
-	#undo-redo .btn {
-		margin: 0.25rem 0;
-		width: 100%;
+	.import-textarea {
+		min-height: 12rem;
 	}
 
 	body {
 		font-size: 14px;
 	}
-
-	#ui-container div {
-		padding: 0.5rem;
-	}
-
-	#theme-selector-container {
-		padding: 0.5rem;
-	}
-
-	#theme-select {
-		font-size: 14px;
-	}
 }
-
-#ui-container div {
-	margin-bottom: .75rem;
-	background-color: #FFFF00;
-	padding: .75rem;
-	border: .15rem solid #000080;
-	border-radius: .4rem;
-}
-
-#ui-container div > div {
-  border-width: .1rem;
-  border-radius: 0;
-}
-
-#undo-redo, #export-container #export-buttons {
-    border: none;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: .2rem;
-    padding: 0;
-}
-
-#undo-redo .btn, #export-container #export-buttons .btn {
-    flex: 1;
-    margin: 0 .2rem;
-}
-
-#undo-redo {
-    display: flex;
-    justify-content: space-between;
-}
-
-#undo-redo .btn {
-    flex: 1;
-    margin: 0 .5rem;
-}
-
-#export-container #export-buttons button {
-    width: 100%;
-}
-
-#export-container #export-buttons > div {
-    border: none;
-    padding: 0;
-    margin: 0;
-    background: transparent;
-}
-
-img {
-	max-width: 100%;
-	display: block;
-	margin: 0 auto;
-}
-
-#theme-selector-container {
-	background-color: #FFFF00;
-	border: .15rem solid #000080;
-	border-radius: .4rem;
-	margin-bottom: 1rem;
-	padding: .75rem;
-	text-align: center;
-}
-
-#theme-select {
-	background-color: #FF69B4;
-	border: .15rem solid #000080;
-	border-radius: .2rem;
-	color: #000080;
-	font-weight: bold;
-}
-
-#theme-select option {
-	background-color: #FFFF00;
-	color: #000080;
-}
-
-#download-btn {
-	position: fixed;
-	bottom: 40px;
-	right: 30px;
-	padding: 10px 15px;
-	font-size: 20px;
-	border: none;
-	border-radius: 5px;
-	background: #fff;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-	cursor: pointer;
-	transition: transform 0.2s;
-}
-
-#download-btn:hover {
-	transform: scale(1.1);
-}
-
-#coordinates-tab.hidden {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#coordinates-tab .coord-label {
-    font-size: 10px;
-    color: #ccc;
-    margin-bottom: 2px;
-}
-
-#coordinates-tab .coord-value {
-    font-weight: bold;
-    font-size: 11px;
-}
-/* Zoom overlay for the canvas */
-#zoom-controls {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0,0,0,0.6);
-    padding: 6px 8px;
-    border-radius: 6px;
-    will-change: transform;
-    transform: translate3d(0,0,0);
-    z-index: 1000;
-    color: #fff;
-    backdrop-filter: blur(3px);
-    user-select: none;
-}
-
-#zoom-controls button {
-    background: #2c2c2c;
-    color: #fff;
-    border: 1px solid #555;
-    border-radius: 4px;
-    width: 28px;
-    height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-#zoom-slider {
-    width: 140px;
-    accent-color: #6ec1ea;
-}
-
-#coordinates-tab {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(0, 0, 0, 0.8);
-    color: #fff;
-    padding: .6em .2em;
-    border-radius: .2em;
-    will-change: opacity, transform;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 12px;
-    z-index: 1000;
-    min-width: 120px;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(5px);
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-}
-
-#coordinates-tab.hidden {
-    opacity: 0;
-}
-
-.coord-label {
-    font-size: 10px;
-    color: #ccc;
-    margin-bottom: 2px;
-}
-
-.coord-value {
-    font-weight: bold;
-    font-size: 11px;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0,0,0,0.4);
-}
-
-.btn-small { padding: 2px 4px; font-size: 10px; margin-left: 4px; }

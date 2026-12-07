@@ -1,103 +1,106 @@
-/* Github theme */
-/* original theme from kingnoahrules @ https://github.com/kingnoahrules/hypo-track */
+/* Github theme
+   original theme from kingnoahrules @ https://github.com/kingnoahrules/hypo-track */
+
 body[data-theme="github"] {
-    background: #010409;
-    background: linear-gradient(#010409, #11171f);
-    color: rgb(255, 255, 255);
-    font-family: monospace, sans-serif;
-    text-transform: lowercase;
+	--font-family: monospace, monospace;
+	--page-bg: linear-gradient(#010409, #11171f);
+	--page-fg: #ffffff;
+	--link-fg: #a3d4ff;
+	--link-fg-hover: #a5d6ff;
+	--link-underline: #3D444D;
+
+	--panel-bg: linear-gradient(#11171f, #010409);
+	--panel-border: #3D444D;
+	--panel-radius: .1rem;
+
+	--card-bg: #1b2129;
+	--card-border: #3D444D;
+	--card-radius: .1rem;
+	--card-heading-fg: #a6d5ff;
+
+	--tool-card-bg: #161b22;
+	--tool-card-fg: #c9d1d9;
+	--tool-card-border: #3D444D;
+	--tool-heading-fg: #a3d4ff;
+
+	--control-bg: #21262d;
+	--control-fg: #ffffff;
+	--control-border: #3D444D;
+	--control-hover-bg: #30363d;
+	--control-fg-hover: #ffffff;
+	--control-disabled-fg: #757e8A;
+	--input-bg: #21262d;
+	--input-fg: #ffffff;
+	--input-border: #3D444D;
+	--input-placeholder-fg: #959cA5;
+	--option-bg: #161b22;
+	--option-fg: #ffffff;
+	--focus-ring: #58a6ff;
+
+	--tablist-bg: #010409;
+	--tablist-border: #3D444D;
+	--tab-fg: #f0f6fc;
+	--tab-active-bg: #1f752F;
+	--tab-active-fg: #ffffff;
+
+	--list-bg: #0d1117;
+	--list-border: #3D444D;
+	--list-fg: #ccd4DB;
+	--list-item-border: #21262d;
+	--list-item-hover-bg: #21262d;
+	--list-item-selected-bg: #135fD5;
+	--list-item-selected-fg: #ffffff;
+	--list-path-bg: #21262d;
+	--list-path-fg: #ccd4DB;
+
+	--cat-item-bg: #21262d;
+
+	--uploader-bg: #0d1117;
+	--uploader-border: #3D444D;
+
+	--menu-bg: #161b22;
+	--menu-border: #3D444D;
+	--menu-fg: #d4dae0;
+	--menu-item-hover-bg: #30363d;
+
+	--action-download-bg: #135fD5;
+	--action-download-bg-hover: #1158c7;
+	--action-download-fg: #ffffff;
+	--action-menu-bg: #30363d;
+	--action-menu-bg-hover: #3d444d;
+	--action-menu-fg: #ffffff;
+	--action-fg: #ffffff;
+
+	--overlay: rgba(1, 4, 9, .8);
+	--modal-bg: #161b22;
+	--modal-fg: #c9d1d9;
+	--modal-border: #3D444D;
+	--modal-heading-fg: #a3d4ff;
+	--modal-control-bg: #0d1117;
+	--modal-control-fg: #c9d1d9;
+	--modal-control-border: #3D444D;
+	--modal-note-fg: #8f97A1;
+	--modal-link-fg: #a3d4ff;
+
+	--overlay-bg: rgba(1, 4, 9, .85);
+	--overlay-fg: #ffffff;
+	--overlay-muted: #8b949e;
+	--overlay-zoom-bg: rgba(1, 4, 9, .8);
+	--overlay-zoom-btn-bg: #21262d;
+	--overlay-zoom-btn-border: #3D444D;
+	--accent: #58a6ff;
+
+	--badge-bg: #11171f;
+	--badge-fg: #cdcdff;
+	--badge-border: #3D444D;
+
+	--danger-fg: #FFD2CF;
+	--scrollbar-thumb: #30363d;
 }
 
-body[data-theme="github"] a#version {
-    color: #cdcdff;
-}
-
-body[data-theme="github"] a#version:hover {
-    text-decoration: underline;
-}
-
-body[data-theme="github"] #ui-container {
-    background: linear-gradient(#11171f, #010409);
-    border: .1rem solid #3D444D;
-    padding: .5rem;
-    border-radius: .1rem;
-}
-
-body[data-theme="github"] #ui-container div {
-    background-color: #11171f;
-    border: none;
-    border-radius: .1rem;
-    margin-bottom: .5rem;
-}
-
-body[data-theme="github"] #version {
-    background-color: #11171f;
-    border: .1rem solid #3D444D;
-    color: #FFF;
-}
-
-body[data-theme="github"] #theme-select {
-    background-color: #11171f;
-    border: .1rem solid #3D444D;
-    color: #fff;
-}
-
-body[data-theme="github"] select,
-body[data-theme="github"] button {
-    border: .1rem solid #3D444D;
-    color: #fff;
-    font-family: monospace;
-    text-transform: lowercase;
-}
-
-body[data-theme="github"] select {
-    background-color: #11171f;
-}
-
-body[data-theme="github"] button,
-body[data-theme="github"] input,
-body[data-theme="github"] #ui-container option {
-    background-color: #1b2129;
-}
-
-body[data-theme="github"] input {
-    border-width: .1rem;
-    color: #fff;
-}
-
-body[data-theme="github"] #ui-container option {
-    color: #fff;
-}
-
-body[data-theme="github"] #save-name-textbox {
-    color: white;
-    line-height: 1.5;
-}
-
-body[data-theme="github"] #track-date-container {
-    border: .1rem solid #3D444D !important;
-}
-
-body[data-theme="github"] #ui-container > .tab-list {
-    background: #010409 !important;
-    border-color: #3D444D !important;
-}
-
-body[data-theme="github"] #ui-container > .tab-list .tab-button {
-    color: #f0f6fc;
-}
-
-body[data-theme="github"] #ui-container > .tab-list .tab-button.active {
-    background: #238636 !important;
-    color: #fff;
-}
-
-body[data-theme="github"] #ui-container .control-section {
-    background: #1b2129 !important;
-    color: #f0f6fc;
-    border-color: #3D444D;
-}
-
-body[data-theme="github"] #ui-container .control-section h3 {
-    color: #79c0ff;
+/* flourish: quiet, utilitarian */
+body[data-theme="github"] .control-section,
+body[data-theme="github"] .custom-cat-item,
+body[data-theme="github"] .browser-item {
+	border-radius: .1rem;
 }

@@ -1,66 +1,103 @@
-/* Violet theme */
-/* original theme from astervius @ https://github.com/astervius/astervius-hypo-track */
+/* Violet theme
+   original theme from astervius @ https://github.com/astervius/astervius-hypo-track */
+
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 
 body[data-theme="violet"] {
-    background: #480074;
-    background: linear-gradient(#480074, #1d004d);
-    color: #fff;
-    font-family: "Lexend", "Arial", sans-serif;
-}
+	--font-family: "Lexend", Arial, sans-serif;
+	--page-bg: linear-gradient(#480074, #1d004d);
+	--page-fg: #ffffff;
+	--link-fg: #e5ccFF;
+	--link-fg-hover: #f0d9ff;
+	--link-underline: #6f00b4;
 
-body[data-theme="violet"] #version {
-    background: #4b0079;
-    border: .15rem solid #daB5ff;
-    border-radius: .75rem 0 0 0;
-    color: #fff;
-}
+	--panel-bg: #270079;
+	--panel-border: #dab5ff;
+	--panel-radius: 0 0 0 .75rem;
 
-body[data-theme="violet"] #ui-container {
-    background: #270079;
-    border-radius: 0 0 0 .75rem;
-}
+	--card-bg: #4B0079;
+	--card-border: #dab5ff;
+	--card-radius: .4rem;
+	--card-heading-fg: #f0d9ff;
+	--card-sub-border: rgba(218, 181, 255, .35);
 
-body[data-theme="violet"] #ui-container div {
-    background: #4B0079;
-}
+	--tool-card-bg: #3b006b;
+	--tool-card-fg: #ffffff;
+	--tool-card-border: #dab5ff;
+	--tool-heading-fg: #f0d9ff;
 
-body[data-theme="violet"] #ui-container,
-body[data-theme="violet"] #ui-container div {
-    border-color: #dab5ff;
-}
+	--control-bg: #590091;
+	--control-fg: #ffffff;
+	--control-border: #dab5ff;
+	--control-hover-bg: #6f00b4;
+	--control-fg-hover: #ffffff;
+	--control-disabled-fg: rgba(255, 255, 255, .4);
+	--input-bg: #1d004d;
+	--input-fg: #ffffff;
+	--input-border: #dab5ff;
+	--input-placeholder-fg: rgba(240, 217, 255, .5);
+	--option-bg: #6f00b4;
+	--option-fg: #ffffff;
+	--focus-ring: #dab5ff;
 
-body[data-theme="violet"] #theme-select {
-    background: #590091;
-    border: .15rem solid #dab5ff;
-    color: #fff;
-}
+	--tablist-bg: #1d004d;
+	--tablist-border: #dab5ff;
+	--tab-fg: #ffffff;
+	--tab-active-bg: #e3c7FF;
+	--tab-active-fg: #270079;
 
-body[data-theme="violet"] #theme-select option {
-    background: #6f00b4;
-    color: #fff;
-}
+	--list-bg: #1d004d;
+	--list-border: #dab5ff;
+	--list-fg: #ffffff;
+	--list-item-border: rgba(218, 181, 255, .3);
+	--list-item-hover-bg: #3b006b;
+	--list-item-selected-bg: #e3c7FF;
+	--list-item-selected-fg: #270079;
+	--list-path-bg: #3b006b;
+	--list-path-fg: #f0d9ff;
 
-body[data-theme="violet"] #ui-container > .tab-list {
-    background: #1d004d !important;
-    border-color: #dab5ff !important;
-}
+	--cat-item-bg: #3b006b;
 
-body[data-theme="violet"] #ui-container > .tab-list .tab-button {
-    color: #fff;
-}
+	--uploader-bg: #1d004d;
+	--uploader-border: #dab5ff;
 
-body[data-theme="violet"] #ui-container > .tab-list .tab-button.active {
-    background: #dab5ff !important;
-    color: #270079;
-}
+	--menu-bg: #270079;
+	--menu-border: #dab5ff;
+	--menu-fg: #ffffff;
+	--menu-item-hover-bg: #4B0079;
 
-body[data-theme="violet"] #ui-container .control-section {
-    background: #3b006b !important;
-    color: #fff;
-    border-color: #dab5ff;
-}
+	--action-download-bg: #e3c7FF;
+	--action-download-bg-hover: #f0d9ff;
+	--action-download-fg: #270079;
+	--action-menu-bg: #590091;
+	--action-menu-bg-hover: #6f00b4;
+	--action-menu-fg: #ffffff;
+	--action-fg: #ffffff;
 
-body[data-theme="violet"] #ui-container .control-section h3 {
-    color: #f0d9ff;
+	--overlay: rgba(29, 0, 77, .75);
+	--modal-bg: #270079;
+	--modal-fg: #ffffff;
+	--modal-border: #dab5ff;
+	--modal-heading-fg: #f0d9ff;
+	--modal-control-bg: #1d004d;
+	--modal-control-fg: #ffffff;
+	--modal-control-border: #dab5ff;
+	--modal-note-fg: #d9c2f0;
+	--modal-link-fg: #e5ccFF;
+
+	--overlay-bg: rgba(29, 0, 77, .85);
+	--overlay-fg: #ffffff;
+	--overlay-muted: #c9a6e8;
+	--overlay-zoom-bg: rgba(29, 0, 77, .8);
+	--overlay-zoom-btn-bg: #590091;
+	--overlay-zoom-btn-border: #dab5ff;
+	--accent: #dab5ff;
+
+	--badge-bg: #4b0079;
+	--badge-fg: #ffffff;
+	--badge-border: #dab5ff;
+	--badge-radius: .75rem 0 0 0;
+
+	--danger-fg: #ffcbC7;
+	--scrollbar-thumb: #6f00b4;
 }

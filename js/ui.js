@@ -11,87 +11,6 @@
             return;
         }
 
-        // for the folder UI
-        const style = document.createElement('style');
-        style.textContent = `
-            #season-browser { border: 1px solid #ccc; height: 150px; overflow-y: auto; background: #f9f9f9; margin: 5px 0; border-radius: 3px; }
-            .browser-item { padding: 4px 8px; cursor: pointer; user-select: none; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-            .browser-item:last-child { border-bottom: none; }
-            .browser-item:hover { background: #e9e9e9; }
-            .browser-item.selected { background: #a0c4ff; color: #000; font-weight: bold; }
-            .folder-item::before { content: '📁'; }
-            .season-item::before { content: '🌀'; }
-            #browser-header { display: flex; align-items: center; margin-top: 1rem; gap: 5px; }
-            #browser-path { font-weight: bold; color: #555; background: #eee; padding: 4px 8px; border-radius: 3px; flex-grow: 1; }
-            #browser-back-btn { padding: 2px 8px; }
-            #browser-actions { display: flex; gap: 5px; flex-wrap: wrap; }
-            #browser-actions .btn { flex-grow: 1; }
-
-            /* promote canvas to its own composite layer to help smooth map panning/zooming */
-            #canvas-container canvas { 
-                will-change: transform; 
-                transform: translate3d(0,0,0); 
-                -webkit-transform: translate3d(0,0,0);
-            }
-
-            .dropdown-container {
-                border: none;
-                position: relative;
-                flex: 1;
-            }
-            .dropdown-container .btn {
-                width: 100%;
-            }
-            .dropdown-menu {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                background-color: #f9f9f9;
-                min-width: 100%;
-                box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-                z-index: 10;
-                border-radius: 3px;
-                border: 1px solid #ccc;
-                padding: 4px 0;
-                margin-top: 4px;
-            }
-            .dropdown-menu.show {
-                display: block;
-            }
-            .dropdown-item {
-                color: black;
-                padding: 6px;
-                text-decoration: none;
-                display: block;
-                width: 100%;
-                text-align: left;
-                border: none;
-                background: none;
-                cursor: pointer;
-                font-size: 13px;
-            }
-            .dropdown-item:hover {
-                background-color: #e9e9e9;
-            }
-            .modal-content {
-                background-color: #fefefe;
-                margin: 5% auto;
-                padding: 20px;
-                border: 1px solid #888;
-                width: 80%;
-                max-width: 400px;
-                border-radius: 5px;
-                color: #333;
-            }
-            .modal-content h3 { margin-top: 0; color: #333; }
-            .modal-content label { color: #555; font-size: 13px; }
-            .modal-content input[type="text"], .modal-content input[type="number"], .modal-content select {
-                width: 100%;
-                margin-bottom: 10px;
-            }
-        `;
-        document.head.appendChild(style);
 
         // GUI //
         const mainFragment = document.createDocumentFragment();
@@ -109,7 +28,6 @@
             return element;
         }
 
-        const div = () => createElement('div');
         const dropdownOption = value => createElement('option', { value, textContent: value });
 
         function dropdown(id, label, data, fragment) {
@@ -147,7 +65,7 @@
             }
         });
 
-        const undoredo = div();
+        const undoredo = createElement('div', { className: 'control-row' });
         undoredo.id = "undo-redo";
         mainFragment.appendChild(undoredo);
 
@@ -157,7 +75,7 @@
         redoButton.onclick = () => { History.redo(); refreshGUI(); };
         undoredo.append(undoButton, redoButton);
 
-        const dropdowns = div();
+        const dropdowns = createElement('div', { className: 'control-section' });
         mainFragment.appendChild(dropdowns);
         const dropdownsFragment = new DocumentFragment();
 
@@ -170,7 +88,7 @@
         typeSelect.onchange = () => AppState.setTypeToPlace(typeSelectData[typeSelect.value]);
         dropdowns.appendChild(dropdownsFragment);
 
-        const buttons = div();
+        const buttons = createElement('div', { className: 'control-section' });
         const buttonsFragment = new DocumentFragment();
         mainFragment.appendChild(buttons);
 
@@ -178,7 +96,7 @@
         deselectButton.onclick = () => { Utils.deselectTrack(); refreshGUI(); };
         buttons.appendChild(buttonsFragment);
 
-        const trackInfoContainer = div();
+        const trackInfoContainer = createElement('div', { className: 'control-sub' });
         trackInfoContainer.id = 'track-info-container';
         trackInfoContainer.style.display = 'none';
         const trackInfoFragment = new DocumentFragment();
@@ -202,7 +120,7 @@
             }
         };
 
-        const trackDateContainer = div();
+        const trackDateContainer = createElement('div', { className: 'control-sub' });
         trackDateContainer.id = 'track-date-container';
         const trackDateFragment = new DocumentFragment();
         const startDateInput = textbox('start-date-input', 'Start date (YYYYMMDD):', trackDateFragment);
@@ -242,7 +160,7 @@
         trackInfoContainer.appendChild(trackInfoFragment);
         buttons.appendChild(trackInfoContainer);
 
-        const pointInfoContainer = div();
+        const pointInfoContainer = createElement('div', { className: 'control-sub' });
         pointInfoContainer.id = 'point-info-container';
         pointInfoContainer.style.display = 'none';
         const pointInfoFragment = new DocumentFragment();
@@ -314,11 +232,8 @@
         autosaveCheckbox.onchange = () => AppState.setAutosave(autosaveCheckbox.checked);
         buttons.appendChild(checkboxFragment);
 
-        const dotSizeContainer = div();
+        const dotSizeContainer = createElement('div', { className: 'control-sub' });
         dotSizeContainer.id = 'dot-size-container';
-        dotSizeContainer.style.border = 'none';
-        dotSizeContainer.style.padding = '0';
-        dotSizeContainer.style.margin = '0';
         const dotSizeSelect = createElement('select', { id: 'dot-size-select' });
         const dotSizeOptions = {
             'Tiny': 0.6, 'Small': 0.8, 'Normal': 1.0, 'Large': 1.5, 'X-Large': 2.0, 'Custom...': -1
@@ -358,28 +273,24 @@
 
         // ConeGen settings //
         const conegenBtn = button('ConeGen Mode', buttons);
-        const conegenModal = div();
-        conegenModal.className = 'modal';
+        const conegenModal = createElement('div', { className: 'modal-overlay' });
+        conegenModal.hidden = true;
         document.body.appendChild(conegenModal);
 
-        const conegenContent = div();
-        conegenContent.className = 'modal-content';
+        const conegenContent = createElement('div', { className: 'modal-dialog' });
         conegenModal.appendChild(conegenContent);
 
-        const conegenTitle = createElement('h3', { textContent: 'ConeGen settings (experimental!)', style: 'margin-top:0' });
+        const conegenTitle = createElement('h3', { textContent: 'ConeGen settings (experimental!)' });
         conegenContent.appendChild(conegenTitle);
 
-        const cgNote = createElement('p', { 
-            style: 'font-size: 11px; color: #666; line-height: 1.4; margin-bottom: 15px;'
-        });
-        cgNote.innerHTML = `Note: This module is experimental and may have bugs. For a feature-rich standalone alternative, try <a href="https://rightside124.github.io/Cyclone-Cone-Maker/" target="_blank" style="color: #00b6d5;">Cyclone Cone Maker</a>.`;
+        const cgNote = createElement('p', { className: 'modal-note' });
+        cgNote.innerHTML = 'Note: This module is experimental and may have bugs. For a feature-rich standalone alternative, try <a href="https://rightside124.github.io/Cyclone-Cone-Maker/" target="_blank" rel="noopener noreferrer">Cyclone Cone Maker</a>.';
         conegenContent.appendChild(cgNote);
 
         const cgFrag = new DocumentFragment();
 
         const appendSection = (title) => {
-            const h4 = createElement('h4', { textContent: title, style: 'margin: 15px 0 8px 0; border-bottom: 1px solid #eee; padding-bottom: 3px; font-size: 13px;' });
-            cgFrag.appendChild(h4);
+            cgFrag.appendChild(createElement('h4', { textContent: title }));
         };
 
         appendSection('Display modes');
@@ -443,28 +354,40 @@
             }
         };
 
+        const closeConegen = () => {
+            conegenModal.hidden = true;
+            conegenModal.classList.remove('visible');
+        };
+
         const closeCgBtn = button('Close', cgFrag);
-        closeCgBtn.onclick = () => conegenModal.style.display = 'none';
+        closeCgBtn.onclick = closeConegen;
 
         conegenContent.appendChild(cgFrag);
-        conegenBtn.onclick = () => conegenModal.style.display = 'block';
+
+        conegenBtn.onclick = () => {
+            conegenModal.hidden = false;
+            requestAnimationFrame(() => conegenModal.classList.add('visible'));
+        };
+
+        conegenModal.onclick = (event) => {
+            if (event.target === conegenModal) closeConegen();
+        };
 
         // Save/Load UI //
-        const saveloadContainer = div();
+        const saveloadContainer = createElement('div', { className: 'control-section' });
         saveloadContainer.id = 'saveload-container';
         mainFragment.appendChild(saveloadContainer);
 
         const saveloadTitle = createElement('h3', { textContent: 'Season management' });
-        saveloadTitle.style.cssText = 'margin: 0 0 .5rem 0;';
         saveloadContainer.appendChild(saveloadTitle);
 
-        const saveControls = div();
+        const saveControls = createElement('div', { className: 'control-sub' });
         const saveNameTextbox = textbox('save-name-textbox', 'Season name:', saveControls);
         saveNameTextbox.maxLength = 32;
         const saveButton = button('Save current', saveControls);
         saveloadContainer.appendChild(saveControls);
 
-        const browserHeader = div();
+        const browserHeader = createElement('div', { className: 'control-sub' });
         browserHeader.id = 'browser-header';
         const backButton = button('..', new DocumentFragment());
         backButton.id = 'browser-back-btn';
@@ -472,11 +395,10 @@
         browserHeader.append(backButton, browserPathSpan);
         saveloadContainer.appendChild(browserHeader);
 
-        const seasonBrowserDiv = div();
-        seasonBrowserDiv.id = 'season-browser';
+        const seasonBrowserDiv = createElement('div', { id: 'season-browser' });
         saveloadContainer.appendChild(seasonBrowserDiv);
 
-        const browserActions = div();
+        const browserActions = createElement('div', { className: 'control-row' });
         browserActions.id = 'browser-actions';
         const newFolderButton = button('New folder', new DocumentFragment());
         const moveSelectionButton = button('Move to...', new DocumentFragment());
@@ -486,30 +408,25 @@
         saveloadContainer.appendChild(browserActions);
 
         // Custom Category Management UI //
-        const catManagementContainer = div();
+        const catManagementContainer = createElement('div', { className: 'control-section' });
         catManagementContainer.id = "cat-management-container";
         mainFragment.appendChild(catManagementContainer);
 
         const catManagementTitle = createElement('h3', { textContent: 'Custom categories' });
-        catManagementTitle.style.margin = '.2rem 0 .5rem 0';
         catManagementContainer.appendChild(catManagementTitle);
         const catManagementFragment = new DocumentFragment();
         const addCategoryButton = button('Add new category', catManagementFragment);
         addCategoryButton.onclick = () => openCategoryEditor(null);
-        const customCategoryListDiv = div();
-        customCategoryListDiv.id = 'custom-category-list';
+        const customCategoryListDiv = createElement('div', { id: 'custom-category-list' });
         catManagementFragment.append(customCategoryListDiv);
         catManagementContainer.appendChild(catManagementFragment);
 
 
         // Custom maps UI //
-        const mapsContainer = div();
-        mapsContainer.id = "maps-container";
-        mapsContainer.className = 'control-section';
+        const mapsContainer = createElement('div', { id: 'maps-container', className: 'control-section control-section--tools' });
         mainFragment.appendChild(mapsContainer);
 
         const mapsTitle = createElement('h3', { textContent: 'Custom maps' });
-        mapsTitle.style.margin = '.2rem 0 .5rem 0';
         mapsContainer.appendChild(mapsTitle);
 
         const mapsFragment = new DocumentFragment();
@@ -538,16 +455,15 @@
 
         const uploadMapButton = button('Upload new map', mapsFragment);
         uploadMapButton.classList.add('map-action', 'map-upload-action');
-        const mapUploaderDiv = div();
-        mapUploaderDiv.id = 'map-uploader';
-        mapUploaderDiv.style.cssText = 'display: none; border: 1px solid #ccc; padding: 10px; margin-top: 10px; border-radius: 4px; background: #f9f9f9;';
+        const mapUploaderDiv = createElement('div', { id: 'map-uploader' });
+        mapUploaderDiv.hidden = true;
 
         const uploaderContent = `
             <label for="new-map-name">Map name:</label>
             <input type="text" id="new-map-name" placeholder="4-32 chars: a-z, 0-9, _, -">
-            <span id="map-name-error" style="color: red; font-size: 12px; display: block;"></span>
-            <input type="file" id="new-map-file" accept="image/*" style="margin-top: 8px;">
-            <div style="margin-top: 10px;">
+            <span id="map-name-error"></span>
+            <input type="file" id="new-map-file" accept="image/*">
+            <div class="control-row">
                 <button id="save-new-map-btn" class="btn">Save</button>
                 <button id="cancel-new-map-btn" class="btn">Cancel</button>
             </div>
@@ -589,23 +505,16 @@
         mapsContainer.appendChild(mapsFragment);
 
         // Export/Import UI //
-        const exportContainer = div();
-        exportContainer.id = "export-container";
-        exportContainer.className = 'control-section';
+        const exportContainer = createElement('div', { id: 'export-container', className: 'control-section control-section--tools' });
         mainFragment.appendChild(exportContainer);
 
         const exportTitle = createElement('h3', { textContent: 'Import & export' });
-        exportTitle.style.margin = '.2rem 0 .5rem 0';
         exportContainer.appendChild(exportTitle);
 
-        const exportButtons = div();
-        exportButtons.id = "export-buttons";
-        exportButtons.style.display = 'flex';
-        exportButtons.style.gap = '5px';
+        const exportButtons = createElement('div', { id: 'export-buttons' });
         exportContainer.appendChild(exportButtons);
 
-        const decimalPlacesDiv = div();
-        decimalPlacesDiv.style.cssText = 'border: none; margin: 0; padding: .1rem .2rem';
+        const decimalPlacesDiv = createElement('div', { className: 'control-sub' });
         const decimalPlacesLabel = createElement('label', { htmlFor: 'decimal-places-dropdown', textContent: 'Decimal places (lat/lon): ' });
         const decimalPlacesDropdown = createElement('select', { id: 'decimal-places-dropdown' });
         [0, 1, 2, 3, 4, 5].forEach(n => {
@@ -689,7 +598,10 @@
             const cancelButton = createElement('button', { textContent: 'Cancel', className: 'btn' });
             const importButton = createElement('button', { textContent: 'Import', className: 'btn' });
 
-            const close = () => overlay.remove();
+            const close = () => {
+                overlay.classList.remove('visible');
+                setTimeout(() => overlay.remove(), 200);
+            };
             cancelButton.onclick = close;
             importButton.onclick = () => {
                 const text = textarea.value.trim();
@@ -708,6 +620,7 @@
             dialog.append(heading, textarea, actions);
             overlay.appendChild(dialog);
             document.body.appendChild(overlay);
+            requestAnimationFrame(() => overlay.classList.add('visible'));
             textarea.focus();
         };
 
@@ -805,8 +718,7 @@
         exportButtons.append(exportDropdown, importDropdown);
 
         // JSON compression options
-        const jsonOptionsDiv = div();
-        jsonOptionsDiv.style.cssText = 'border: none; padding: .2rem 0 0 0; margin-bottom: 0;';
+        const jsonOptionsDiv = createElement('div', { className: 'control-sub' });
         exportContainer.appendChild(jsonOptionsDiv);
         jsonOptionsDiv.append(
             compressJsonCheckbox,
@@ -1080,13 +992,12 @@
             const frag = new DocumentFragment();
 
             customCategories.forEach(cat => {
-                const catDiv = div();
-                catDiv.className = 'custom-cat-item';
-                catDiv.style.cssText = `display: flex; align-items: center; justify-content: space-between; padding: 4px; border-left: 5px solid ${cat.color}; margin-bottom: 2px; background: #eee; border-radius: 3px;`;
+                const catDiv = createElement('div', { className: 'custom-cat-item' });
+                catDiv.style.borderLeftColor = cat.color;
 
                 const nameSpan = createElement('span', { textContent: `${cat.name} (${cat.speed}kt, ${cat.pressure}mb)` });
 
-                const buttonsDiv = div();
+                const buttonsDiv = createElement('div', { className: 'control-row' });
                 const editBtn = createElement('button', { textContent: 'Edit', className: 'btn-small' });
                 editBtn.onclick = () => openCategoryEditor(cat);
                 const deleteBtn = createElement('button', { textContent: 'Del', className: 'btn-small' });
@@ -1231,12 +1142,12 @@
         const mapNameErrorSpan = document.getElementById('map-name-error');
 
         uploadMapButton.onclick = () => {
-            mapUploaderDiv.style.display = mapUploaderDiv.style.display === 'none' ? 'block' : 'none';
+            mapUploaderDiv.hidden = !mapUploaderDiv.hidden;
             mapNameErrorSpan.textContent = '';
         };
 
         document.getElementById('cancel-new-map-btn').onclick = () => {
-            mapUploaderDiv.style.display = 'none';
+            mapUploaderDiv.hidden = true;
         };
 
         document.getElementById('save-new-map-btn').onclick = async () => {
@@ -1259,7 +1170,7 @@
                 const arrayBuffer = await file.arrayBuffer();
                 await Database.saveMap(mapName, new Uint8Array(arrayBuffer));
 
-                mapUploaderDiv.style.display = 'none';
+                mapUploaderDiv.hidden = true;
                 newMapNameInput.value = '';
                 newMapFileInput.value = '';
 
@@ -1284,21 +1195,26 @@
         let catEditorTitle, catEditorOrigName, catEditorName, catEditorColor, catEditorAltColor, catEditorSpeed, catEditorPressure;
 
         function createCategoryEditorModal() {
-            const modal = createElement('div', { id: 'category-editor-modal' });
-            modal.style.cssText = `position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; display: none; align-items: center; justify-content: center;`;
-            const form = createElement('form');
-            form.style.cssText = `background: #f0f0f0; color: #333; padding: 20px; border-radius: 5px; width: 320px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);`;
-            
+            const modal = createElement('div', { id: 'category-editor-modal', className: 'modal-overlay' });
+            modal.hidden = true;
+            const closeModal = () => {
+                modal.hidden = true;
+                modal.classList.remove('visible');
+            };
+            const form = createElement('form', { className: 'category-editor-form' });
+
             form.innerHTML = `
-                <h4 id="category-editor-title" style="margin-top: 0;">Edit Category</h4>
+                <h4 id="category-editor-title">Edit Category</h4>
                 <input type="hidden" id="category-editor-original-name">
-                <label style="display:block; margin-bottom: 8px;">Name: <input type="text" id="category-editor-name" required pattern="[a-zA-Z0-9 _\\-]{1,20}" style="width: 100%;"></label>
-                <label style="display:block; margin-bottom: 8px;">Color: <input type="color" id="category-editor-color" value="#ffffff"></label>
-                <label style="display:block; margin-bottom: 8px;">Alt color (optional): <input type="color" id="category-editor-alt-color" value="#ffffff"></label>
-                <label style="display:block; margin-bottom: 8px;">Min. speed (kt): <input type="number" id="category-editor-speed" required min="0" step="1" style="width: 100%;"></label>
-                <label style="display:block; margin-bottom: 15px;">Av. pressure (mb): <input type="number" id="category-editor-pressure" required min="800" max="1050" style="width: 100%;"></label>
-                <button type="submit" id="category-editor-save" class="btn">Save</button>
-                <button type="button" id="category-editor-cancel" class="btn">Cancel</button>
+                <label for="category-editor-name">Name: <input type="text" id="category-editor-name" required pattern="[a-zA-Z0-9 _\\-]{1,20}"></label>
+                <label for="category-editor-color">Color: <input type="color" id="category-editor-color" value="#ffffff"></label>
+                <label for="category-editor-alt-color">Alt color (optional): <input type="color" id="category-editor-alt-color" value="#ffffff"></label>
+                <label for="category-editor-speed">Min. speed (kt): <input type="number" id="category-editor-speed" required min="0" step="1"></label>
+                <label for="category-editor-pressure">Av. pressure (mb): <input type="number" id="category-editor-pressure" required min="800" max="1050"></label>
+                <div class="modal-actions">
+                    <button type="submit" id="category-editor-save" class="btn">Save</button>
+                    <button type="button" id="category-editor-cancel" class="btn">Cancel</button>
+                </div>
             `;
             modal.appendChild(form);
             document.body.appendChild(modal);
@@ -1343,12 +1259,14 @@
 
                 await Database.saveCategories(AppState.getCustomCategories());
                 Utils.regenerateMasterCategories();
-                modal.style.display = 'none';
+                closeModal();
                 Renderer.requestRedraw();
             };
-            form.querySelector('#category-editor-cancel').onclick = () => {
-                modal.style.display = 'none';
+            form.querySelector('#category-editor-cancel').onclick = closeModal;
+            modal.onclick = (event) => {
+                if (event.target === modal) closeModal();
             };
+            modal.closeModal = closeModal;
             return modal;
         }
 
@@ -1384,14 +1302,24 @@
             catEditorAltColor.value = isEditing ? category.altColor : '#999999';
             catEditorSpeed.value = isEditing ? category.speed : '150';
             catEditorPressure.value = isEditing ? category.pressure : '900';
-            categoryEditorModal.style.display = 'flex';
+            categoryEditorModal.hidden = false;
+            requestAnimationFrame(() => categoryEditorModal.classList.add('visible'));
         }
 
         categoryEditorModal = createCategoryEditorModal();
         refreshGUI();
 
         document.addEventListener('keydown', (e) => {
-            if (suppresskeybinds || categoryEditorModal.style.display === 'flex') return;
+            if (e.key === 'Escape') {
+                if (!conegenModal.hidden) {
+                    closeConegen();
+                } else if (!categoryEditorModal.hidden) {
+                    categoryEditorModal.closeModal();
+                }
+                return;
+            }
+
+            if (suppresskeybinds || !categoryEditorModal.hidden || !conegenModal.hidden) return;
 
             // handle arrow key point nudging
             if (AppState.getSelectedDot() && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {

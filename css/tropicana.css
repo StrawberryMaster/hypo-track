@@ -1,45 +1,113 @@
-/* Tropicana theme */
-/* original theme from Arliston @ https://github.com/Arliston/arlistons-hypo-track */
+/* Tropicana theme
+   original theme from Arliston @ https://github.com/Arliston/arlistons-hypo-track */
+
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 
 body[data-theme="tropicana"] {
-	background: #00daff;
-	background: linear-gradient(#00daff, #90f);
-	font-family: "Nunito", "Arial", sans-serif;
+	--font-family: "Nunito", Arial, sans-serif;
+	--page-bg: linear-gradient(#00daff, #90f);
+	--page-fg: #0d3b3b;
+	--link-fg: #004d40;
+	--link-fg-hover: #00332b;
+	--link-underline: #00796b;
+
+	--panel-bg: #02ff9b;
+	--panel-border: #00796b;
+	--panel-radius: .2rem .8rem;
+
+	--card-bg: #FFFF00;
+	--card-border: #00796b;
+	--card-radius: .4rem;
+	--card-heading-fg: #00695c;
+	--card-sub-border: #b2dfdb;
+
+	--tool-card-bg: #effff8;
+	--tool-card-fg: #173f3f;
+	--tool-card-border: #00796b;
+	--tool-heading-fg: #00695c;
+
+	--control-bg: #ffffff;
+	--control-fg: #173f3f;
+	--control-border: #00796b;
+	--control-hover-bg: #b2dfdb;
+	--control-fg-hover: #003028;
+	--control-disabled-fg: rgba(23, 63, 63, .4);
+	--input-bg: #ffffff;
+	--input-fg: #173f3f;
+	--input-border: #00796b;
+	--input-placeholder-fg: rgba(23, 63, 63, .55);
+	--option-bg: #02ffff;
+	--option-fg: #173f3f;
+	--focus-ring: #00796b;
+
+	--tablist-bg: #00796b;
+	--tablist-border: #004d40;
+	--tab-fg: #ffffff;
+	--tab-active-bg: #ffd902;
+	--tab-active-fg: #143838;
+
+	--list-bg: #ffffff;
+	--list-border: #00796b;
+	--list-fg: #173f3f;
+	--list-item-border: #e0f2f1;
+	--list-item-hover-bg: #e0f7f5;
+	--list-item-selected-bg: #ffd902;
+	--list-item-selected-fg: #143838;
+	--list-path-bg: #e0f2f1;
+	--list-path-fg: #004d40;
+
+	--cat-item-bg: #e0f7f5;
+
+	--uploader-bg: #ffffff;
+	--uploader-border: #4db6ac;
+
+	--menu-bg: #ffffff;
+	--menu-border: #00796b;
+	--menu-fg: #173f3f;
+	--menu-item-hover-bg: #e0f7f5;
+
+	--action-download-bg: #00796b;
+	--action-download-bg-hover: #004d40;
+	--action-download-fg: #ffffff;
+	--action-menu-bg: #1a726A;
+	--action-menu-bg-hover: #007367;
+	--action-menu-fg: #ffffff;
+	--action-fg: #ffffff;
+
+	--overlay: rgba(0, 77, 64, .5);
+	--modal-bg: #ffffff;
+	--modal-fg: #173f3f;
+	--modal-border: #00796b;
+	--modal-heading-fg: #00695c;
+	--modal-control-bg: #ffffff;
+	--modal-control-fg: #173f3f;
+	--modal-control-border: #00796b;
+	--modal-note-fg: #4f6f6f;
+	--modal-link-fg: #004d40;
+
+	--overlay-bg: rgba(0, 77, 64, .85);
+	--overlay-fg: #ffffff;
+	--overlay-muted: #b2dfdb;
+	--overlay-zoom-bg: rgba(0, 77, 64, .75);
+	--overlay-zoom-btn-bg: #00796b;
+	--overlay-zoom-btn-border: #004d40;
+	--accent: #00bfa5;
+
+	--badge-bg: #ffd902;
+	--badge-fg: #143838;
+	--badge-border: #00796b;
+
+	--danger-fg: #bb2626;
+	--scrollbar-thumb: #26a69a;
 }
 
-body[data-theme="tropicana"] #ui-container {
-	background: #02ff9b;
+/* flourish: nudge cards upward on hover */
+body[data-theme="tropicana"] .control-section,
+body[data-theme="tropicana"] .browser-item {
+	transition: background-color .2s ease, transform .2s ease;
 }
 
-body[data-theme="tropicana"] #theme-select {
-	background: #ffd902;
-}
-
-body[data-theme="tropicana"] #theme-select option {
-	background: #02ffff;
-}
-
-body[data-theme="tropicana"] #ui-container > .tab-list {
-	background: #00796b !important;
-	border-color: #004d40 !important;
-}
-
-body[data-theme="tropicana"] #ui-container > .tab-list .tab-button {
-	color: #fff;
-}
-
-body[data-theme="tropicana"] #ui-container > .tab-list .tab-button.active {
-	background: #ffd902 !important;
-	color: #173f3f;
-}
-
-body[data-theme="tropicana"] #ui-container .control-section {
-	background: #effff8 !important;
-	color: #173f3f;
-	border-color: #00796b;
-}
-
-body[data-theme="tropicana"] #ui-container .control-section h3 {
-	color: #00695c;
+body[data-theme="tropicana"] .control-section:hover,
+body[data-theme="tropicana"] .browser-item:hover {
+	transform: translateY(-1px);
 }
