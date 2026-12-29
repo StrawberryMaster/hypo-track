@@ -547,7 +547,6 @@ label[title] {
 }
 
 #map-uploader {
-	display: none;
 	box-sizing: border-box;
 	width: 100%;
 	margin-top: var(--uploader-space);
